@@ -4,15 +4,15 @@ import * as HandleIpcClosed from '../src/parts/HandleIpcClosed/HandleIpcClosed.t
 
 afterEach(() => {
   for (const [id] of ElectronWebContentsViewIpcState.getAll()) {
-    ElectronWebContentsViewIpcState.remove(id)
+    ElectronWebContentsViewIpcState.remove(Number(id))
   }
 })
 
 test('disposes all WebContentsViews owned by the closed ipc', async () => {
   const closedIpc = {}
   const openIpc = {}
-  const closedRpc = { ipc: closedIpc }
-  const openRpc = { ipc: openIpc }
+  const closedRpc = { ipc: closedIpc, send: jest.fn() }
+  const openRpc = { ipc: openIpc, send: jest.fn() }
   ElectronWebContentsViewIpcState.add(1, closedRpc)
   ElectronWebContentsViewIpcState.add(2, openRpc)
   ElectronWebContentsViewIpcState.add(3, closedRpc)

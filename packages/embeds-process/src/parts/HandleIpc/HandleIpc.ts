@@ -1,3 +1,3 @@
-export const handleIpc = (ipc: any) => {
+export const handleIpc = (ipc: unknown) => {
   //
 }

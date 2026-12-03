@@ -1,17 +1,19 @@
-const ipcMap = Object.create(null)
+import type { ViewConnection } from '../ViewConnection/ViewConnection.ts'
 
-export const add = (id: any, ipc: any) => {
+const ipcMap: Record<number, ViewConnection> = Object.create(null)
+
+export const add = (id: number, ipc: ViewConnection): void => {
   ipcMap[id] = ipc
 }
 
-export const get = (id: any) => {
+export const get = (id: number): ViewConnection | undefined => {
   return ipcMap[id]
 }
 
-export const remove = (id: any) => {
+export const remove = (id: number): void => {
   delete ipcMap[id]
 }
 
-export const getAll = () => {
+export const getAll = (): readonly [string, ViewConnection][] => {
   return Object.entries(ipcMap)
 }
