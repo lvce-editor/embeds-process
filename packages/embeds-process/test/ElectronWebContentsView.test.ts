@@ -4,13 +4,13 @@ import * as ElectronWebContentsView from '../src/parts/ElectronWebContentsView/E
 import * as ElectronWebContentsViewIpcState from '../src/parts/ElectronWebContentsViewIpcState/ElectronWebContentsViewIpcState.ts'
 import * as MainProcess from '../src/parts/MainProcess/MainProcess.ts'
 
-const state: { invocations: readonly any[][] } = {
+const state: { invocations: readonly unknown[][] } = {
   invocations: [],
 }
 
 const mockRpc = MockRpc.create({
   commandMap: {},
-  invoke: async (method: string, ...args: readonly any[]) => {
+  invoke: async (method: string, ...args: readonly unknown[]) => {
     state.invocations = [...state.invocations, [method, ...args]]
     if (method === 'ElectronWebContentsViewFunctions.capturePage') {
       return 'data:image/png;base64,c25hcHNob3Q='
@@ -142,7 +142,7 @@ test('pressKey forwards native key input to the main process', async () => {
 })
 
 test('a detached worker cannot create new views', async () => {
-  const rpc = {}
+  const rpc = { send: jest.fn() }
   ElectronWebContentsView.detachForHotReload(rpc)
   await expect(ElectronWebContentsView.createWebContentsView(rpc, 0, [], 7)).rejects.toThrow('restarting')
   expect(state.invocations).toEqual([])
@@ -150,11 +150,11 @@ test('a detached worker cannot create new views', async () => {
 
 test.each([0, 42])('a view creation finishing after detach does not recreate an old IPC mapping (restore ID %s)', async (restoreId) => {
   const pending = Promise.withResolvers<number>()
-  const invoke = jest.fn<(method: string, ...args: readonly any[]) => Promise<any>>(async (method) => {
+  const invoke = jest.fn<(method: string, ...args: readonly unknown[]) => Promise<unknown>>(async (method) => {
     if (method === 'ElectronWebContentsView.createWebContentsView') return pending.promise
   })
   MainProcess.set(MockRpc.create({ commandMap: {}, invoke }))
-  const rpc = {}
+  const rpc = { send: jest.fn() }
   try {
     const creating = ElectronWebContentsView.createWebContentsView(rpc, restoreId, [], 7)
     ElectronWebContentsView.detachForHotReload(rpc)

@@ -1,13 +1,13 @@
-const webContentViews = Object.create(null)
+const webContentViews: Record<number, number> = Object.create(null)
 
-export const add = (id: any): void => {
+export const add = (id: number): void => {
   webContentViews[id] = id
 }
 
-export const remove = (id: any): void => {
+export const remove = (id: number): void => {
   delete webContentViews[id]
 }
 
-export const getAll = (): readonly any[] => {
+export const getAll = (): readonly number[] => {
   return Object.values(webContentViews)
 }
