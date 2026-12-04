@@ -1,15 +1,14 @@
 import { beforeEach, expect, jest, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import * as ElectronWebContentsView from '../src/parts/ElectronWebContentsView/ElectronWebContentsView.ts'
 import * as ElectronWebContentsViewIpcState from '../src/parts/ElectronWebContentsViewIpcState/ElectronWebContentsViewIpcState.ts'
 import * as MainProcess from '../src/parts/MainProcess/MainProcess.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 const state: { invocations: readonly unknown[][] } = {
   invocations: [],
 }
 
-const mockRpc = MockRpc.create({
-  commandMap: {},
+const mockRpc = createTestRpc({
   invoke: async (method: string, ...args: readonly unknown[]) => {
     state.invocations = [...state.invocations, [method, ...args]]
     if (method === 'ElectronWebContentsViewFunctions.capturePage') {
@@ -153,7 +152,7 @@ test.each([0, 42])('a view creation finishing after detach does not recreate an 
   const invoke = jest.fn<(method: string, ...args: readonly unknown[]) => Promise<unknown>>(async (method) => {
     if (method === 'ElectronWebContentsView.createWebContentsView') return pending.promise
   })
-  MainProcess.set(MockRpc.create({ commandMap: {}, invoke }))
+  MainProcess.set(createTestRpc({ invoke }))
   const rpc = { send: jest.fn() }
   try {
     const creating = ElectronWebContentsView.createWebContentsView(rpc, restoreId, [], 7)

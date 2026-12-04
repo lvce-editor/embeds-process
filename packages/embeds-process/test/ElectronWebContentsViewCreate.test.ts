@@ -1,11 +1,11 @@
 import { beforeEach, expect, jest, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import * as ElectronWebContentsView from '../src/parts/ElectronWebContentsView/ElectronWebContentsView.ts'
 import * as ElectronWebContentsViewIpcState from '../src/parts/ElectronWebContentsViewIpcState/ElectronWebContentsViewIpcState.ts'
 import * as MainProcess from '../src/parts/MainProcess/MainProcess.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 const invoke = jest.fn<(...args: unknown[]) => Promise<unknown>>()
-MainProcess.set(MockRpc.create({ commandMap: {}, invoke }))
+MainProcess.set(createTestRpc({ invoke }))
 const connection = { send: jest.fn() }
 
 beforeEach(() => {
