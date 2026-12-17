@@ -22,6 +22,7 @@ MainProcess.set(mockRpc)
 
 beforeEach(() => {
   state.invocations = []
+  ElectronWebContentsViewIpcState.clear()
 })
 
 test('capturePage forwards to the main process', async () => {
