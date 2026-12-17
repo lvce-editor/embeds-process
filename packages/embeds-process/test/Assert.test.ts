@@ -17,7 +17,6 @@ test('string', () => {
   expect(() => Assert.string(1)).toThrow(new Error('expected value to be of type string'))
 })
 
-
 test('boolean', () => {
   expect(() => Assert.boolean(1)).toThrow(new Error('expected value to be of type boolean'))
 })
