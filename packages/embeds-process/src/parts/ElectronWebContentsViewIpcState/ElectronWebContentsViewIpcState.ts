@@ -17,3 +17,9 @@ export const remove = (id: number): void => {
 export const getAll = (): readonly [string, ViewConnection][] => {
   return Object.entries(ipcMap)
 }
+
+export const clear = (): void => {
+  for (const id of Object.keys(ipcMap)) {
+    delete ipcMap[Number(id)]
+  }
+}
