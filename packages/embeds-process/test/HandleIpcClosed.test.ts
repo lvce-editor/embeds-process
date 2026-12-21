@@ -23,7 +23,7 @@ test('disposes all WebContentsViews owned by the closed ipc', async () => {
   expect(disposeWebContentsView).toHaveBeenCalledTimes(2)
   expect(disposeWebContentsView).toHaveBeenNthCalledWith(1, 1)
   expect(disposeWebContentsView).toHaveBeenNthCalledWith(2, 3)
-  expect(ElectronWebContentsViewIpcState.getAll()).toEqual([['2', openRpc]])
+  expect(ElectronWebContentsViewIpcState.getAll()).toStrictEqual([['2', openRpc]])
 })
 
 test('hot reload detaches only the retiring connection and its late close preserves reattached views', async () => {
@@ -37,8 +37,8 @@ test('hot reload detaches only the retiring connection and its late close preser
   const disposeWebContentsView = jest.fn<(id: number) => Promise<void>>().mockResolvedValue()
   const ElectronWebContentsView = await import('../src/parts/ElectronWebContentsView/ElectronWebContentsView.ts')
 
-  expect(ElectronWebContentsView.detachForHotReload(closedRpc)).toEqual([1, 3])
-  expect(ElectronWebContentsView.detachForHotReload(closedRpc)).toEqual([])
+  expect(ElectronWebContentsView.detachForHotReload(closedRpc)).toStrictEqual([1, 3])
+  expect(ElectronWebContentsView.detachForHotReload(closedRpc)).toStrictEqual([])
   ElectronWebContentsView.handleAudioStateChanged(1, true)
   expect(closedRpc.send).not.toHaveBeenCalled()
   ElectronWebContentsViewIpcState.add(1, replacementRpc)
@@ -50,5 +50,5 @@ test('hot reload detaches only the retiring connection and its late close preser
   expect(ElectronWebContentsViewIpcState.get(2)).toBe(openRpc)
 
   await HandleIpcClosed.handleIpcClosed({ target: replacementRpc.ipc }, disposeWebContentsView)
-  expect(disposeWebContentsView.mock.calls).toEqual([[1], [3]])
+  expect(disposeWebContentsView.mock.calls).toStrictEqual([[1], [3]])
 })

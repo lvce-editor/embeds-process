@@ -39,6 +39,6 @@ test('hot reload receives its authenticated connection rather than a caller-supp
   const execute = CreateEmbedsWorkerCommandExecutor.createEmbedsWorkerCommandExecutor(rpc, {
     'ElectronWebContentsView.detachForHotReload': detach,
   })
-  expect(execute('ElectronWebContentsView.detachForHotReload')).toEqual([1, 3])
+  expect(execute('ElectronWebContentsView.detachForHotReload')).toStrictEqual([1, 3])
   expect(detach).toHaveBeenCalledWith(rpc)
 })
