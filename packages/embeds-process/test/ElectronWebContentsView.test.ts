@@ -27,37 +27,37 @@ beforeEach(() => {
 
 test('capturePage forwards to the main process', async () => {
   await expect(ElectronWebContentsView.capturePage(12)).resolves.toBe('data:image/png;base64,c25hcHNob3Q=')
-  expect(state.invocations).toEqual([['ElectronWebContentsViewFunctions.capturePage', 12]])
+  expect(state.invocations).toStrictEqual([['ElectronWebContentsViewFunctions.capturePage', 12]])
 })
 
 test('insertJavaScript forwards the user gesture flag to the main process', async () => {
   await ElectronWebContentsView.insertJavaScript(12, 'play()', true)
 
-  expect(state.invocations).toEqual([['ElectronWebContentsViewFunctions.insertJavaScript', 12, 'play()', true]])
+  expect(state.invocations).toStrictEqual([['ElectronWebContentsViewFunctions.insertJavaScript', 12, 'play()', true]])
 })
 
 test('click forwards the selector to the main process', async () => {
   await ElectronWebContentsView.click(12, '.playButton')
 
-  expect(state.invocations).toEqual([['ElectronWebContentsViewFunctions.click', 12, '.playButton']])
+  expect(state.invocations).toStrictEqual([['ElectronWebContentsViewFunctions.click', 12, '.playButton']])
 })
 
 test('hide forwards to the main process', async () => {
   await ElectronWebContentsView.hide(12)
 
-  expect(state.invocations).toEqual([['ElectronWebContentsViewFunctions.hide', 12]])
+  expect(state.invocations).toStrictEqual([['ElectronWebContentsViewFunctions.hide', 12]])
 })
 
 test('acceptLogin forwards credentials to the main process', async () => {
   await ElectronWebContentsView.acceptLogin('12:1', 'admin', 'secret')
 
-  expect(state.invocations).toEqual([['ElectronWebContentsView.acceptLogin', '12:1', 'admin', 'secret']])
+  expect(state.invocations).toStrictEqual([['ElectronWebContentsView.acceptLogin', '12:1', 'admin', 'secret']])
 })
 
 test('cancelLogin forwards the challenge to the main process', async () => {
   await ElectronWebContentsView.cancelLogin('12:1')
 
-  expect(state.invocations).toEqual([['ElectronWebContentsView.cancelLogin', '12:1']])
+  expect(state.invocations).toStrictEqual([['ElectronWebContentsView.cancelLogin', '12:1']])
 })
 
 test('favicon updates are forwarded with the web contents id', () => {
@@ -87,7 +87,7 @@ test('window open events associate and forward the child web contents id', () =>
   ElectronWebContentsView.handleWindowOpen(12, 13, 'https://example.com/docs', 'foreground-tab')
 
   expect(send).toHaveBeenCalledWith('ElectronWebContentsView.handleWindowOpen', 12, 13, 'https://example.com/docs', 'foreground-tab')
-  expect(ElectronWebContentsViewIpcState.get(13)).toEqual({ send })
+  expect(ElectronWebContentsViewIpcState.get(13)).toStrictEqual({ send })
   ElectronWebContentsViewIpcState.remove(12)
   ElectronWebContentsViewIpcState.remove(13)
 })
@@ -115,37 +115,37 @@ test('keybindings are forwarded with the web contents id', () => {
 test('fallthrough keybindings are forwarded to the main process', async () => {
   await ElectronWebContentsView.setFallthroughKeyBindings(12, [2050, 3074])
 
-  expect(state.invocations).toEqual([['ElectronWebContentsViewFunctions.setFallthroughKeyBindings', 12, [2050, 3074]]])
+  expect(state.invocations).toStrictEqual([['ElectronWebContentsViewFunctions.setFallthroughKeyBindings', 12, [2050, 3074]]])
 })
 
 test('setAudioMuted forwards the audio state to the main process', async () => {
   await ElectronWebContentsView.setAudioMuted(12, true)
 
-  expect(state.invocations).toEqual([['ElectronWebContentsViewFunctions.setAudioMuted', 12, true]])
+  expect(state.invocations).toStrictEqual([['ElectronWebContentsViewFunctions.setAudioMuted', 12, true]])
 })
 
 test('setZoomLevel forwards the zoom level to the embedded web contents', async () => {
   await ElectronWebContentsView.setZoomLevel(12, 0.5)
 
-  expect(state.invocations).toEqual([['ElectronWebContents.callFunction', 12, 'setZoomLevel', 0.5]])
+  expect(state.invocations).toStrictEqual([['ElectronWebContents.callFunction', 12, 'setZoomLevel', 0.5]])
 })
 
 test('toggleDevTools toggles developer tools for the embedded web contents', async () => {
   await ElectronWebContentsView.toggleDevTools(12)
 
-  expect(state.invocations).toEqual([['ElectronWebContents.callFunction', 12, 'toggleDevTools']])
+  expect(state.invocations).toStrictEqual([['ElectronWebContents.callFunction', 12, 'toggleDevTools']])
 })
 
 test('pressKey forwards native key input to the main process', async () => {
   await ElectronWebContentsView.pressKey(12, 'L', ['shift'])
-  expect(state.invocations).toEqual([['ElectronWebContentsViewFunctions.pressKey', 12, 'L', ['shift']]])
+  expect(state.invocations).toStrictEqual([['ElectronWebContentsViewFunctions.pressKey', 12, 'L', ['shift']]])
 })
 
 test('a detached worker cannot create new views', async () => {
   const rpc = { send: jest.fn() }
   ElectronWebContentsView.detachForHotReload(rpc)
   await expect(ElectronWebContentsView.createWebContentsView(rpc, 0, [], 7)).rejects.toThrow('restarting')
-  expect(state.invocations).toEqual([])
+  expect(state.invocations).toStrictEqual([])
 })
 
 test.each([0, 42])('a view creation finishing after detach does not recreate an old IPC mapping (restore ID %s)', async (restoreId) => {
@@ -165,7 +165,7 @@ test.each([0, 42])('a view creation finishing after detach does not recreate an 
     if (restoreId === 0) {
       expectedCalls.push(['ElectronWebContentsView.disposeWebContentsView', 42])
     }
-    expect(invoke.mock.calls).toEqual(expectedCalls)
+    expect(invoke.mock.calls).toStrictEqual(expectedCalls)
   } finally {
     MainProcess.set(mockRpc)
   }
